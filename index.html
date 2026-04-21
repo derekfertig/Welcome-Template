@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome — Cornerstone First Mortgage</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:#002e5e; --navy-mid:#003d7a; --teal:#a0d8d0; --teal-dark:#5db8ac;
+    --teal-light:#d4eeeb; --orange:#ff6b00; --orange-light:#ff8c33;
+    --gray-dark:#636569; --gray-light:#c8c8c8; --off-white:#f5f7f8;
+    --white:#ffffff; --text:#1a1a2e; --muted:#636569; --border:#e2e6ea;
+    --card-shadow:0 2px 12px rgba(0,46,94,0.08);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{font-family:'DM Sans',sans-serif;background:var(--off-white);color:var(--text);min-height:100vh;}
+  .hero{background:var(--navy);padding:52px 40px 44px;text-align:center;position:relative;overflow:hidden;}
+  .hero::before{content:'';position:absolute;bottom:-80px;right:-80px;width:320px;height:320px;border-radius:50%;background:rgba(160,216,208,0.08);pointer-events:none;}
+  .hero::after{content:'';position:absolute;top:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,107,0,0.06);pointer-events:none;}
+  .logo-mark{display:inline-flex;align-items:center;gap:10px;margin-bottom:26px;}
+  .logo-icon{width:34px;height:34px;background:var(--orange);border-radius:6px;display:flex;align-items:center;justify-content:center;}
+  .logo-icon svg{width:18px;height:18px;fill:white;}
+  .logo-text{color:white;font-size:15px;font-weight:600;letter-spacing:0.03em;}
+  .hero-label{display:inline-block;background:rgba(160,216,208,0.15);color:var(--teal);font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:16px;border:1px solid rgba(160,216,208,0.25);}
+  .hero h1{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);color:white;line-height:1.2;margin-bottom:12px;}
+  .hero h1 em{color:var(--teal);font-style:normal;}
+  .hero p{color:rgba(255,255,255,0.6);font-size:14px;max-width:460px;margin:0 auto 30px;line-height:1.6;}
+  .hero-search{display:flex;max-width:400px;margin:0 auto;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:8px;overflow:hidden;}
+  .hero-search input{flex:1;background:none;border:none;outline:none;padding:11px 16px;color:white;font-family:'DM Sans',sans-serif;font-size:14px;}
+  .hero-search input::placeholder{color:rgba(255,255,255,0.35);}
+  .hero-search button{background:var(--orange);border:none;padding:11px 18px;color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+  .hero-search button:hover{background:var(--orange-light);}
+  .teal-strip{height:3px;background:linear-gradient(90deg,var(--teal),var(--orange));}
+  .nav-tabs{display:flex;background:#001f42;overflow-x:auto;scrollbar-width:none;padding:0 28px;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .nav-tabs::-webkit-scrollbar{display:none;}
+  .nav-tab{padding:13px 18px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.45);cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;transition:all 0.2s;}
+  .nav-tab:hover{color:rgba(255,255,255,0.8);}
+  .nav-tab.active{color:var(--teal);border-bottom-color:var(--teal);}
+  .main{max-width:940px;margin:0 auto;padding:32px 20px;}
+  .section{display:none;} .section.active{display:block;}
+  .section-header{display:flex;align-items:baseline;gap:10px;margin-bottom:22px;}
+  .section-header h2{font-family:'Playfair Display',serif;font-size:21px;font-weight:700;color:var(--navy);}
+  .section-header span{font-size:12px;color:var(--muted);}
+  .grid{display:grid;gap:12px;} .grid-2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr));}
+  .card{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:18px 20px;transition:box-shadow 0.2s,transform 0.15s;}
+  .card:hover{box-shadow:var(--card-shadow);transform:translateY(-1px);}
+  .card-tag{display:inline-block;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:3px 8px;border-radius:4px;margin-bottom:9px;background:var(--teal-light);color:#005a52;}
+  .card-tag.orange{background:#fff0e6;color:#cc4400;} .card-tag.navy{background:#e6edf5;color:var(--navy);}
+  .card h3{font-size:14px;font-weight:600;color:var(--navy);margin-bottom:5px;}
+  .card p{font-size:13px;color:var(--muted);line-height:1.5;margin-bottom:11px;}
+  .card a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:600;color:var(--orange);text-decoration:none;transition:color 0.2s;}
+  .card a:hover{color:var(--navy);} .card a::after{content:'→';}
+  .info-row{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:13px 16px;display:flex;align-items:flex-start;gap:12px;transition:box-shadow 0.2s;}
+  .info-row:hover{box-shadow:var(--card-shadow);}
+  .info-row-icon{width:30px;height:30px;min-width:30px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;}
+  .info-row-body strong{font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:2px;}
+  .info-row-body span{font-size:12px;color:var(--muted);line-height:1.5;}
+  .info-row-body a{font-size:12px;color:var(--orange);text-decoration:none;font-weight:600;}
+  .callout{background:#e8f5f3;border:1px solid var(--teal);border-left:3px solid var(--teal-dark);border-radius:8px;padding:13px 16px;margin-bottom:18px;}
+  .callout strong{font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:3px;}
+  .callout span{font-size:12px;color:#2a6b60;line-height:1.6;}
+  .callout.orange{background:#fff0e6;border-color:#ffb380;border-left-color:var(--orange);}
+  .callout.orange span{color:#7a3300;}
+  .process-flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px;}
+  .process-step{border-radius:10px;padding:17px 19px;}
+  .process-step.setup{background:var(--teal-light);border:1px solid var(--teal);}
+  .process-step.processing{background:var(--navy);border:1px solid #001f42;}
+  .process-step.approval{background:var(--orange);border:1px solid #cc4400;}
+  .process-step.closing{background:#1a5c9e;border:1px solid #0f4a87;}
+  .step-num{font-size:10px;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;margin-bottom:5px;}
+  .setup .step-num{color:#005a52;} .processing .step-num,.approval .step-num,.closing .step-num{color:rgba(255,255,255,0.5);}
+  .process-step h3{font-size:15px;font-weight:700;margin-bottom:9px;}
+  .setup h3{color:var(--navy);} .processing h3,.approval h3,.closing h3{color:white;}
+  .process-step ul{list-style:none;}
+  .process-step ul li{font-size:12px;line-height:1.6;padding:2px 0;display:flex;gap:6px;}
+  .setup ul li{color:#1a3d38;} .processing ul li,.approval ul li,.closing ul li{color:rgba(255,255,255,0.85);}
+  .process-step ul li::before{content:'·';font-size:16px;line-height:1;margin-top:1px;flex-shrink:0;}
+  .setup ul li::before{color:var(--teal-dark);} .processing ul li::before,.approval ul li::before,.closing ul li::before{color:rgba(255,255,255,0.4);}
+  .turn-time{margin-top:9px;font-size:11px;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;}
+  .setup .turn-time{color:#003d35;} .processing .turn-time,.approval .turn-time,.closing .turn-time{color:rgba(255,255,255,0.9);}
+  .concessions-table{width:100%;border-collapse:collapse;font-size:13px;background:var(--white);border-radius:10px;overflow:hidden;border:1px solid var(--border);}
+  .concessions-table th{background:var(--navy);color:rgba(255,255,255,0.75);font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;padding:10px 15px;text-align:left;}
+  .concessions-table td{padding:10px 15px;border-bottom:1px solid var(--border);color:var(--text);}
+  .concessions-table tr:last-child td{border-bottom:none;} .concessions-table tr:hover td{background:var(--off-white);}
+  .bps-badge{display:inline-block;background:#e6edf5;color:var(--navy);font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;}
+  .conc-badge{display:inline-block;background:#fff0e6;color:#cc4400;font-size:11px;font-weight:600;padding:2px 8px;border-radius:4px;}
+  .contact-chip{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:13px 15px;display:flex;align-items:center;gap:11px;}
+  .contact-avatar{width:34px;height:34px;min-width:34px;border-radius:50%;background:var(--navy);color:white;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+  .contact-avatar.teal{background:var(--teal-dark);} .contact-avatar.orange{background:var(--orange);}
+  .contact-info strong{font-size:13px;font-weight:600;color:var(--navy);display:block;}
+  .contact-info span{font-size:12px;color:var(--muted);}
+  .contact-info a{font-size:12px;color:var(--orange);text-decoration:none;font-weight:500;}
+  .template-card{background:var(--white);border:1px solid var(--border);border-radius:8px;padding:15px 17px;}
+  .template-card strong{font-size:13px;font-weight:600;color:var(--navy);display:block;margin-bottom:7px;}
+  .template-card p{font-size:12px;color:var(--muted);line-height:1.7;}
+  .copy-btn{margin-top:10px;background:var(--navy);color:white;border:none;padding:6px 14px;border-radius:5px;font-size:11px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background 0.2s;}
+  .copy-btn:hover{background:var(--orange);} .copy-btn.copied{background:var(--teal-dark);}
+  .docs-category{background:var(--white);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:10px;}
+  .docs-category-header{background:var(--teal-light);border-bottom:1px solid var(--teal);padding:9px 15px;font-size:11px;font-weight:700;letter-spacing:0.07em;text-transform:uppercase;color:var(--navy);}
+  .docs-list{padding:4px 0;}
+  .docs-item{padding:7px 15px;font-size:12px;color:var(--muted);border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;}
+  .docs-item:last-child{border-bottom:none;}
+  .docs-item::before{content:'';width:4px;height:4px;border-radius:50%;background:var(--teal-dark);flex-shrink:0;}
+  .divider{height:1px;background:var(--border);margin:22px 0;}
+  .portal-footer{background:var(--navy);color:rgba(255,255,255,0.45);text-align:center;padding:18px;font-size:11px;letter-spacing:0.04em;margin-top:40px;}
+  .portal-footer strong{color:rgba(255,255,255,0.75);}
+  @media(max-width:600px){.process-flow{grid-template-columns:1fr;}.hero{padding:36px 20px 32px;}.main{padding:20px 14px;}}
+</style>
+</head>
+<body>
+<div class="hero">
+  <div class="logo-mark">
+    <div class="logo-icon"><svg viewBox="0 0 20 20"><path d="M10 2L3 8v10h5v-6h4v6h5V8L10 2z"/></svg></div>
+    <span class="logo-text">Cornerstone First Mortgage</span>
+  </div>
+  <div class="hero-label">New Team Member Portal · Branch 24400</div>
+  <h1>Welcome to the<br><em>Cornerstone</em> Team</h1>
+  <p>Everything you need to hit the ground running — tools, workflows, contacts, and templates.</p>
+  <div class="hero-search">
+    <input type="text" id="searchInput" placeholder="Search tools, links, contacts..." oninput="handleSearch(this.value)"/>
+    <button onclick="handleSearch(document.getElementById('searchInput').value)">Search</button>
+  </div>
+</div>
+<div class="teal-strip"></div>
+<div class="nav-tabs">
+  <div class="nav-tab active" onclick="showSection('overview',this)">Overview</div>
+  <div class="nav-tab" onclick="showSection('loan-process',this)">Loan Process</div>
+  <div class="nav-tab" onclick="showSection('tools',this)">Tools & Links</div>
+  <div class="nav-tab" onclick="showSection('marketing',this)">Marketing</div>
+  <div class="nav-tab" onclick="showSection('concessions',this)">Concessions</div>
+  <div class="nav-tab" onclick="showSection('documents',this)">Document Saving</div>
+  <div class="nav-tab" onclick="showSection('templates',this)">Email Templates</div>
+  <div class="nav-tab" onclick="showSection('contacts',this)">Contacts</div>
+</div>
+<div class="main">
+
+  <div class="section active" id="overview">
+    <div class="section-header"><h2>Getting Started</h2><span>Quick-access to everything</span></div>
+    <div class="callout"><strong>👋 Welcome aboard!</strong><span>This portal has all the tools, workflows, and contacts for Branch 24400. Use the tabs above to navigate or search for anything specific.</span></div>
+    <div class="grid grid-2">
+      <div class="card"><div class="card-tag">Essentials</div><h3>Loan Application Link</h3><p>Your custom Blend link for borrowers. Sign in → Your Settings → Profile → Copy URL.</p><a href="https://apply.myhometrac.com/" target="_blank">Open Blend Portal</a></div>
+      <div class="card"><div class="card-tag">Essentials</div><h3>Pre-Approval Letter</h3><p>Generate in Encompass. Also available as a customizable branded version.</p><a href="#">Encompass Instructions</a></div>
+      <div class="card"><div class="card-tag orange">Guidelines</div><h3>Conv & Gov't Guidelines</h3><p>AllRegs has everything. Use "Ask Regi" for AI-assisted search on loan guidelines.</p><a href="#">Open AllRegs</a></div>
+      <div class="card"><div class="card-tag orange">Scenarios</div><h3>Submit a Scenario Request</h3><p>Use the request form and choose "Loan Scenario" from the dropdown menu.</p><a href="#">Submit Request</a></div>
+      <div class="card"><div class="card-tag navy">Workflows</div><h3>Tue & Fri Updates</h3><p>Every Tue & Fri, update all loan parties via Jungo. Covered in your Jungo training.</p><a href="#">See Templates</a></div>
+      <div class="card"><div class="card-tag navy">Shared Drive</div><h3>Branch SharePoint Drive</h3><p>Click the three dots and sync to your local drive for easy branch document access.</p><a href="https://cstonemortgage.sharepoint.com/sites/Branch24400SharedDrive/Shared%20Documents/Forms/AllItems.aspx" target="_blank">Open SharePoint</a></div>
+    </div>
+  </div>
+
+  <div class="section" id="loan-process">
+    <div class="section-header"><h2>The Loan Process</h2><span>4-stage workflow at Cornerstone</span></div>
+    <div class="process-flow">
+      <div class="process-step setup"><div class="step-num">Stage 1</div><h3>Setup</h3><ul><li>Requests disclosures from the disclosure team</li><li>Funnels all 3rd party order outs (Appraisal, Title, Insurance, Condo questionnaires)</li><li>Requests all Change of Circumstances</li></ul><div class="turn-time">Turn Time: 48 hours</div></div>
+      <div class="process-step processing"><div class="step-num">Stage 2</div><h3>Processing</h3><ul><li>Retrieving required documents from borrower for UW submission</li><li>Checking accuracy of documents (bank statements, paystubs, etc.)</li></ul><div class="turn-time">Turn Time: 24hr initial review · 48hr to UW</div></div>
+      <div class="process-step approval"><div class="step-num">Stage 3</div><h3>Approval</h3><ul><li>Borrower-facing communication</li><li>Request all conditions from borrower for final approval</li></ul><div class="turn-time">Turn Time: 24hr to review & request conditions</div></div>
+      <div class="process-step closing"><div class="step-num">Stage 4</div><h3>Closing</h3><ul><li>ICD goes out to borrower once checkpoints are met (not the final CD)</li><li>Closer updates changes from CIC perspective</li><li>Only closers can generate an updated CD</li></ul><div class="turn-time">Turn Time: Docs at title 3 days pre-closing</div></div>
+    </div>
+    <div class="callout"><strong>TBD Approvals</strong><span>Click "TBD – Submit to Underwriting" in Encompass on Borrower Summary – Cstone. Underwriting approvals are stored in Encompass efolder under Underwriting.</span></div>
+  </div>
+
+  <div class="section" id="tools">
+    <div class="section-header"><h2>Tools & Links</h2><span>All your daily-use resources</span></div>
+    <div style="display:flex;flex-direction:column;gap:9px;">
+      <div class="info-row"><div class="info-row-icon" style="background:#e6edf5;">📋</div><div class="info-row-body"><strong>List of Responsibilities During the Loan Process</strong><span><a href="#">View full list →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:var(--teal-light);">💰</div><div class="info-row-body"><strong>Mortgage Estimate / Pro Forma LE</strong><span>Encompass: Print → Standard Forms → Itemized Fee Worksheet. Pro Forma LE also under Standard Forms.</span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#fff0e6;">📄</div><div class="info-row-body"><strong>Non QM Products (Correspondent)</strong><span>Start in OB. Uncheck "Standard" → select "Expanded Guidelines." <a href="#">Open link →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#e6edf5;">🔒</div><div class="info-row-body"><strong>Lock Policies</strong><span>Email <a href="mailto:lockdesk@cfmtg.com">lockdesk@cfmtg.com</a> with questions — <a href="#">View lock policy →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:var(--teal-light);">🏢</div><div class="info-row-body"><strong>Condo Project Database</strong><span>Questions: <a href="mailto:condo-approval@cfmtg.com">condo-approval@cfmtg.com</a> — <a href="#">Open database →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#fff0e6;">🏦</div><div class="info-row-body"><strong>Ordering MI</strong><span><a href="#">Click here to order MI →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#e6edf5;">📊</div><div class="info-row-body"><strong>Credit: Advantage Credit & Credit Xpert</strong><span>Use these tools for credit rescores.</span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:var(--teal-light);">🤝</div><div class="info-row-body"><strong>Broker Products</strong><span><a href="#">Browse products →</a> | <a href="#">How to submit a broker loan →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#fff0e6;">2️⃣</div><div class="info-row-body"><strong>Second Mortgages</strong><span>Brokered 2nds: <a href="#">link →</a> | Correspondent 2nds: <a href="#">link →</a></span></div></div>
+      <div class="info-row"><div class="info-row-icon" style="background:#e6edf5;">🎫</div><div class="info-row-body"><strong>Servicing Tickets</strong><span>Submit a ticket and choose "Servicing" in the dropdown. <a href="#">Submit ticket →</a></span></div></div>
+    </div>
+    <div class="divider"></div>
+    <div class="callout orange"><strong>BayoTech & Zen Desk tip</strong><span>Don't reply "Thanks" to a completed ticket — it creates a new one. No big deal if it happens, just a heads up!</span></div>
+  </div>
+
+  <div class="section" id="marketing">
+    <div class="section-header"><h2>Marketing & Outreach</h2><span>Weekly routines and email blasts</span></div>
+    <div class="grid grid-2">
+      <div class="card"><div class="card-tag">Weekly</div><h3>Saturday Email Blast</h3><p>Jungo → Home → "Send Act-On Email to Report" (pop-up blocker off) → "*Act-On – My Realtors" → Send → Template → "Saturday Email."</p></div>
+      <div class="card"><div class="card-tag orange">Bi-weekly</div><h3>Thursday Pre-Approval Calls</h3><p>Every other week a reminder to follow up with pre-approved clients. Keep your pipeline warm.</p></div>
+      <div class="card"><div class="card-tag navy">Reimbursement</div><h3>Marketing Deduction</h3><p>Get reimbursed for marketing expenses through your paycheck via the SharePoint portal.</p><a href="https://cstonemortgage.sharepoint.com/sites/Branch24400SharedDrive/Shared%20Documents/Forms/AllItems.aspx" target="_blank">Open SharePoint</a></div>
+    </div>
+    <div class="callout" style="margin-top:18px;"><strong>SharePoint Sync Tip</strong><span>Click the three dots → "Sync" and the drive will appear in your local file explorer for quick access.</span></div>
+  </div>
+
+  <div class="section" id="concessions">
+    <div class="section-header"><h2>Concessions & Lead Sources</h2><span>Pricing below or above 100</span></div>
+    <div class="callout orange"><strong>How Concessions Work</strong><span>Anytime you lock a loan below or above 100, email the Lock Desk the lock confirmation + concession amount and CC Derek & Justin for approval. Under 100? Get with Derek and Justin directly.</span></div>
+    <table class="concessions-table">
+      <thead><tr><th>Lead Source</th><th>BPS</th><th>Concession</th></tr></thead>
+      <tbody>
+        <tr><td>Branch Sourced Lead</td><td><span class="bps-badge">150 bps</span></td><td><span class="conc-badge">10 bps</span></td></tr>
+        <tr><td>Webinar Sourced Lead</td><td><span class="bps-badge">125 bps</span></td><td><span class="conc-badge">35 bps</span></td></tr>
+        <tr><td>Social Media Sourced Lead</td><td><span class="bps-badge">100 bps</span></td><td><span class="conc-badge">60 bps</span></td></tr>
+        <tr><td>Corporate Sourced Lead</td><td><span class="bps-badge">75 bps</span></td><td><span class="conc-badge">85 bps</span></td></tr>
+        <tr><td>Client Relationship Lead</td><td><span class="bps-badge">50 bps</span></td><td><span class="conc-badge">110 bps</span></td></tr>
+        <tr><td>Friend Referral Sourced Lead</td><td><span class="bps-badge">25 bps</span></td><td><span class="conc-badge">135 bps</span></td></tr>
+      </tbody>
+    </table>
+    <p style="margin-top:12px;font-size:12px;color:var(--muted);">Set Lead Source at the bottom of Borrower Summary – Cstone page in Encompass.</p>
+  </div>
+
+  <div class="section" id="documents">
+    <div class="section-header"><h2>Document Saving Guide</h2><span>Shared Drive naming conventions</span></div>
+    <div class="callout"><strong>Why this matters</strong><span>Consistent naming in the Shared Drive keeps the whole branch organized. Follow these conventions for every file you save.</span></div>
+    <div class="docs-category"><div class="docs-category-header">Assets</div><div class="docs-list"><div class="docs-item">Bank Name – last 4 of account – Dates of Statement</div><div class="docs-item">EMD (Earnest Money Deposit)</div><div class="docs-item">Gift Letter</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">Appraisal</div><div class="docs-list"><div class="docs-item">Appraisal Report</div><div class="docs-item">Final Inspection</div><div class="docs-item">AIR (Disclosure Notice)</div><div class="docs-item">Credit Card Auth</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">Income</div><div class="docs-list"><div class="docs-item">Paystub – date – Borrower First Name</div><div class="docs-item">Year – Personal Tax Returns</div><div class="docs-item">Year – Name of Corporation</div><div class="docs-item">Year – W-2</div><div class="docs-item">Lease</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">ID & Credit</div><div class="docs-list"><div class="docs-item">Credit Report</div><div class="docs-item">ID – DL (Driver's License)</div><div class="docs-item">ID – SS (Social Security)</div><div class="docs-item">ID – Passport</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">Insurance</div><div class="docs-list"><div class="docs-item">Homeowners</div><div class="docs-item">Flood</div><div class="docs-item">Invoice</div><div class="docs-item">Quote</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">Title</div><div class="docs-list"><div class="docs-item">CPL</div><div class="docs-item">Wiring</div><div class="docs-item">Prelim HUD</div><div class="docs-item">Elevation Cert</div><div class="docs-item">Survey</div><div class="docs-item">Estoppel</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">Conditions & LOE</div><div class="docs-list"><div class="docs-item">Address LOE</div><div class="docs-item">Inquiry LOE</div><div class="docs-item">Access Letter</div><div class="docs-item">Derogatory Credit LOE</div><div class="docs-item">4506</div></div></div>
+    <div class="docs-category"><div class="docs-category-header">VA & MCC</div><div class="docs-list"><div class="docs-item">VA – COE</div><div class="docs-item">MCC – Homebuyer Education</div><div class="docs-item">MCC – Notice</div><div class="docs-item">MCC – W-4</div></div></div>
+  </div>
+
+  <div class="section" id="templates">
+    <div class="section-header"><h2>Tue & Fri Update Templates</h2><span>Copy-paste ready messages</span></div>
+    <div class="callout"><strong>Reminder</strong><span>Every Tuesday & Friday, update all loan parties via Jungo. Use these as a starting point — covered in your Jungo training.</span></div>
+    <div style="display:flex;flex-direction:column;gap:10px;">
+      <div class="template-card"><strong>Setup → Processing Handoff</strong><p>The loan has been transferred to our Setup Team who will issue initial disclosures and order verifications. Every Tuesday & Friday, we will update all parties on the transaction. Have a great day!</p><button class="copy-btn" onclick="copyT(this,'The loan has been transferred to our Setup Team who will issue initial disclosures and order verifications. Every Tuesday & Friday, we will update all parties on the transaction. Have a great day!')">Copy</button></div>
+      <div class="template-card"><strong>Processing → Initial UW Submission</strong><p>Loan will be transferred to our Processing Team who will review the loan for Initial Underwriting submission. Every Tuesday & Friday, we will provide updates to all parties on the transaction. Have a nice day!</p><button class="copy-btn" onclick="copyT(this,'Loan will be transferred to our Processing Team who will review the loan for Initial Underwriting submission. Every Tuesday & Friday, we will provide updates to all parties on the transaction. Have a nice day!')">Copy</button></div>
+      <div class="template-card"><strong>Submitted to Underwriting</strong><p>The loan has been submitted for Initial Underwriting review. Have a great day!</p><button class="copy-btn" onclick="copyT(this,'The loan has been submitted for Initial Underwriting review. Have a great day!')">Copy</button></div>
+      <div class="template-card"><strong>Conditionally Approved – Working on Conditions</strong><p>Loan is conditionally approved and we are working on the final conditions needed for closing. Have a nice day!</p><button class="copy-btn" onclick="copyT(this,'Loan is conditionally approved and we are working on the final conditions needed for closing. Have a nice day!')">Copy</button></div>
+      <div class="template-card"><strong>Clear to Close</strong><p>Loan is CLEAR TO CLOSE!! Have a nice day!</p><button class="copy-btn" onclick="copyT(this,'Loan is CLEAR TO CLOSE!! Have a nice day!')">Copy</button></div>
+      <div class="template-card"><strong>Happy Closing Day!</strong><p>Happy Closing Day! Congratulations to all the parties involved.</p><button class="copy-btn" onclick="copyT(this,'Happy Closing Day! Congratulations to all the parties involved.')">Copy</button></div>
+      <div class="template-card"><strong>Insurance Quote Pending</strong><p>Insurance quotes have been provided by our partners – Borrower is shopping to bind coverage. Have a great day!</p><button class="copy-btn" onclick="copyT(this,'Insurance quotes have been provided by our partners – Borrower is shopping to bind coverage. Have a great day!')">Copy</button></div>
+      <div class="template-card"><strong>Holiday / Office Closed</strong><p>Our offices will be closed on Monday for the Holiday. Have a great weekend!</p><button class="copy-btn" onclick="copyT(this,'Our offices will be closed on Monday for the Holiday. Have a great weekend!')">Copy</button></div>
+    </div>
+  </div>
+
+  <div class="section" id="contacts">
+    <div class="section-header"><h2>Key Contacts</h2><span>Who to reach and how</span></div>
+    <div class="callout"><strong>Direct email is best</strong><span>For HR, Payroll, and Disclosures — email directly rather than submitting a Zen Desk ticket.</span></div>
+    <div class="grid grid-2" style="gap:9px;">
+      <div class="contact-chip"><div class="contact-avatar">HR</div><div class="contact-info"><strong>Human Resources</strong><span>Direct email preferred</span><br><a href="mailto:hr@cfmtg.com">hr@cfmtg.com</a></div></div>
+      <div class="contact-chip"><div class="contact-avatar orange">PY</div><div class="contact-info"><strong>Payroll</strong><span>Direct email preferred</span><br><a href="mailto:Payroll@cfmtg.com">Payroll@cfmtg.com</a></div></div>
+      <div class="contact-chip"><div class="contact-avatar teal">DI</div><div class="contact-info"><strong>Disclosures</strong><span>Direct email preferred</span><br><a href="mailto:disclosures.group@cfmtg.com">disclosures.group@cfmtg.com</a></div></div>
+      <div class="contact-chip"><div class="contact-avatar">LD</div><div class="contact-info"><strong>Lock Desk</strong><span>Lock policy questions</span><br><a href="mailto:lockdesk@cfmtg.com">lockdesk@cfmtg.com</a></div></div>
+      <div class="contact-chip"><div class="contact-avatar teal">CA</div><div class="contact-info"><strong>Condo Approvals</strong><span>Condo project questions</span><br><a href="mailto:condo-approval@cfmtg.com">condo-approval@cfmtg.com</a></div></div>
+      <div class="contact-chip"><div class="contact-avatar orange">DJ</div><div class="contact-info"><strong>Derek & Justin</strong><span>Rush requests · concessions under 100</span><br><span style="color:var(--muted);font-size:12px;">Branch leadership</span></div></div>
+    </div>
+  </div>
+
+</div>
+<div class="portal-footer"><strong>Cornerstone First Mortgage · Branch 24400</strong> · New Team Member Portal</div>
+<script>
+function showSection(id,tab){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  if(tab)tab.classList.add('active');
+}
+function copyT(btn,text){
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='Copied!';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='Copy';btn.classList.remove('copied');},2000);
+  });
+}
+function handleSearch(q){
+  if(!q.trim())return;
+  const lower=q.toLowerCase();
+  const sections=['overview','loan-process','tools','marketing','concessions','documents','templates','contacts'];
+  const keywords={'overview':['loan application','pre-approval','blend','scenario','sharepoint'],'loan-process':['setup','processing','approval','closing','underwriting','tbd'],'tools':['lock','condo','mi','broker','non qm','credit','allregs','servicing','zendesk'],'marketing':['saturday','thursday','realtor','act-on','jungo','reimbursement'],'concessions':['concession','bps','lead source','pricing'],'documents':['document','saving','paystub','tax','appraisal','insurance','title','va','mcc'],'templates':['template','email','clear to close','conditionally','holiday','closing day'],'contacts':['hr','payroll','disclosures','lock desk','condo','derek','justin']};
+  let best='overview',bestScore=0;
+  for(const[sec,words]of Object.entries(keywords)){const score=words.filter(w=>lower.includes(w)||w.includes(lower)).length;if(score>bestScore){bestScore=score;best=sec;}}
+  const tab=document.querySelectorAll('.nav-tab')[sections.indexOf(best)];
+  showSection(best,tab);
+  tab.scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+</script>
+</body>
+</html>
